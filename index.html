@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Australia FY 2025–26 Medicare Levy (2%) &amp; Medicare Levy Surcharge (MLS 1%/1.25%/1.5%) calculator with private hospital cover break-even analysis.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AU Medicare Levy &amp; MLS">
+  <meta property="og:description" content="Calculate Australia FY 2025–26 Medicare Levy + MLS tiers and compare private hospital insurance break-even offline.">
+  <title>AU Medicare Levy &amp; MLS</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle">AU Medicare Levy &amp; MLS</strong>
+          <span class="region-badge" data-text="regionBadge">AU Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help &amp; ATO Rules" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="card hero-card" aria-live="polite">
+      <div class="hero-head">
+        <span class="label" data-text="heroLabel">Total Medicare (no hospital cover)</span>
+        <span id="verdictPill" class="status-pill" data-status="cover-saves">Hospital cover saves $300/yr</span>
+      </div>
+      <div class="hero-metric">
+        <output id="totalMedicareValue" dir="ltr">$3,900</output>
+        <span id="subMetric" class="sub-metric num"></span>
+      </div>
+      <div class="hero-foot">
+        <span id="coverFootLabel" class="muted">vs Private hospital cover ($1,200/yr)</span>
+        <strong id="coverFootValue" class="num" dir="ltr"></strong>
+      </div>
+    </section>
+
+    <section class="card controls-card">
+      <div class="top-controls-row">
+        <div class="field">
+          <span class="label" data-text="statusLabel">Household status</span>
+          <div class="mode-row" role="group">
+            <button type="button" class="mode-btn" data-status="single" data-text="statusSingle">Single</button>
+            <button type="button" class="mode-btn" data-status="family" data-text="statusFamily">Family / Couple</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="childrenLabel">Dependent children</span>
+          <div class="stepper child-stepper">
+            <button id="childDown" type="button" aria-label="Decrease dependent children">−</button>
+            <output id="childCount" class="child-val num" dir="ltr">0</output>
+            <button id="childUp" type="button" aria-label="Increase dependent children">+</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="childHint" class="hint-line" hidden></p>
+
+      <div class="num-grid">
+        <div class="field">
+          <label for="income" class="label" data-text="incomeLabel">Annual income for MLS (AUD)</label>
+          <div class="stepper">
+            <button id="incomeDown" type="button" aria-label="-5,000">−5k</button>
+            <input id="income" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="120000">
+            <button id="incomeUp" type="button" aria-label="+5,000">+5k</button>
+          </div>
+          <input id="incomeRange" type="range" min="20000" max="360000" step="1000" value="120000" aria-label="Annual income slider">
+        </div>
+
+        <div class="field">
+          <label for="coverCost" class="label" data-text="coverLabel">Private hospital cover ($/yr)</label>
+          <div class="stepper">
+            <button id="coverDown" type="button" aria-label="-100">−100</button>
+            <input id="coverCost" type="number" inputmode="numeric" min="0" max="20000" step="50" value="1200">
+            <button id="coverUp" type="button" aria-label="+100">+100</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head">
+        <h2 class="chart-title" data-text="chartTitle">MLS Cliff vs Hospital Cover Break-Even</h2>
+        <div class="legend" dir="ltr">
+          <span class="leg-item"><i class="swatch swatch-mls"></i><span data-text="chartLegendMls">MLS</span></span>
+          <span class="leg-item"><i class="swatch swatch-cover"></i><span data-text="chartLegendCover">Cover</span></span>
+          <span class="leg-item"><i class="swatch swatch-save"></i><span data-text="chartLegendSaves">Cover saves</span></span>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="cliffSvg" viewBox="0 0 640 236" role="img" aria-label="Medicare Levy Surcharge cliff and private hospital cover break-even chart"></svg>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="bd-cell">
+          <span data-text="bdLevy">2% Medicare Levy</span>
+          <strong id="bdLevy" class="num" dir="ltr">$2,400</strong>
+          <small id="bdLevySub" class="muted"></small>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdMls">MLS Surcharge</span>
+          <strong id="bdMls" class="num" dir="ltr">$1,500</strong>
+          <small id="bdMlsSub" class="muted"></small>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdNetCover">Cover net impact</span>
+          <strong id="bdNetCover" class="num accent-text" dir="ltr">+$300</strong>
+          <small id="bdNetCoverSub" class="muted"></small>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdBreakEven">Cover break-even</span>
+          <strong id="bdBreakEven" class="num" dir="ltr">$101,001</strong>
+          <small id="bdBreakEvenSub" class="muted"></small>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="copySummary" type="button" class="btn-secondary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-text="copySummary">Copy summary</span>
+        </button>
+        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+      </div>
+      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; ATO Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg>
+      <span data-text="share">Share</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="saptoHeading">Medicare Levy Reduction Option</h3>
+      <div class="rule-list" role="group">
+        <button type="button" class="rule-btn" data-sapto="false" data-text="saptoStandard">Standard Resident</button>
+        <button type="button" class="rule-btn" data-sapto="true" data-text="saptoEligible">SAPTO Eligible (Seniors / Pensioners)</button>
+      </div>
+      <p data-text="saptoNote"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Region &amp; ATO FY 2025–26 Constants</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="au-medicare-mls.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=au-medicare-mls&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>
