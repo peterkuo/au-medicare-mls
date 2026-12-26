@@ -49,3 +49,11 @@ node tools/preview.mjs
 ## 已知限制與下一步
 - 本機僅計算單一財政年度（FY 2025–26）標準全年度未投保 vs 全年度投保對照；不涵蓋部分天數投保按日比例（pro-rata days）與配偶分開報稅明細。
 - 下一步：交由「GH 發布員」依 75 秒間隔單線排隊建倉、推送 `main`、啟用 GitHub Pages 並投遞 `directory-queue`。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T19:00:00.067Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/au-medicare-mls（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/au-medicare-mls/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs au-medicare-mls --sync --queue` 投遞至 `webApps` 待合批收錄。
