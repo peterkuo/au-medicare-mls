@@ -1,0 +1,14 @@
+{
+  "shellVersion": "1.1.0-shell",
+  "slug": "au-medicare-mls",
+  "defaultLang": "en",
+  "accent": "#0f766e",
+  "accentSoft": "#ccfbf1",
+  "hashes": {
+    "calc-shell.js": "b0179bcbbbf1a5904df55312889423a5b1330aedc36fe9255d317654d29b877f",
+    "sw.js": "4de5079463ae1ceed67587f69d700def22cfe5273d53f64c7503c05b1fc3bd6f",
+    "site.js": "40cc9d17908e62c5a8afd45a7122409f124f6d62493df1edb453942fd9925813",
+    "download.js": "ca9199a9a3b3280e631a08036dd2c0e0c16a5adbffd42f933ca96fb7744b8ccf",
+    "style.css": "4c6e15686e445f05b7c77171258aeef4c563f8238022e274953eba6536c0a27f"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "au-medicare-mls",
+  "region": "AU",
+  "modelFamily": "M11",
+  "defaultLang": "en",
+  "themeColor": "#0f766e",
+  "bgColor": "#f7f7f4",
+  "displayNameEn": "AU Medicare Levy & MLS (Australia)",
+  "displayNameZh": "澳洲 Medicare Levy 與 MLS 試算",
+  "shortName": "AU Medicare & MLS",
+  "descriptionEn": "Australia ATO FY 2026–27 Medicare Levy (2%) and Medicare Levy Surcharge (MLS 1%/1.25%/1.5%) calculator with indexed single ($105k/$123k/$164k) and family ($210k/$246k/$328k + $1,500/child) thresholds and private hospital cover comparison.",
+  "langs": ["en", "zh-TW"],
+  "presets": {
+    "single110k": {
+      "mlsIncomeAud": "110000.00",
+      "status": "single",
+      "dependentChildren": "0",
+      "hasPrivateHospitalCover": "no",
+      "privateCoverCostAud": "1200.00"
+    },
+    "single140k": {
+      "mlsIncomeAud": "140000.00",
+      "status": "single",
+      "dependentChildren": "0",
+      "hasPrivateHospitalCover": "no",
+      "privateCoverCostAud": "1200.00"
+    },
+    "family250k": {
+      "mlsIncomeAud": "250000.00",
+      "status": "family",
+      "dependentChildren": "2",
+      "hasPrivateHospitalCover": "no",
+      "privateCoverCostAud": "2400.00"
+    },
+    "covered140k": {
+      "mlsIncomeAud": "140000.00",
+      "status": "single",
+      "dependentChildren": "0",
+      "hasPrivateHospitalCover": "yes",
+      "privateCoverCostAud": "1200.00"
+    }
+  },
+  "directoryNames": {
+    "en": "AU Medicare Levy & MLS (Australia)",
+    "zh-TW": "澳洲 Medicare Levy 與 MLS 試算",
+    "zh-CN": "澳洲 Medicare Levy 与 MLS 试算",
+    "ja": "豪州メディケア税・MLS計算",
+    "ko": "호주 메디케어 세금·MLS 계산기",
+    "es": "Impuesto Medicare y MLS (Australia)",
+    "pt": "Taxa Medicare e MLS (Austrália)",
+    "fr": "Taxe Medicare et MLS (Australie)",
+    "de": "Medicare Levy & MLS (Australien)",
+    "it": "Medicare Levy e MLS (Australia)",
+    "ru": "Налог Medicare и MLS (Австралия)",
+    "tr": "Avustralya Medicare Vergisi ve MLS",
+    "ar": "ضريبة ميديكير وMLS (أستراليا)",
+    "hi": "ऑस्ट्रेलिया मेडिकेयर लेवी और MLS",
+    "bn": "অস্ট্রেলিয়া মেডিকেয়ার লেভি ও MLS",
+    "id": "Pajak Medicare & MLS (Australia)",
+    "vi": "Thuế Medicare & MLS (Úc)",
+    "th": "คำนวณภาษี Medicare และ MLS (ออสเตรเลีย)"
+  },
+  "lawScopeZh": "澳洲稅務局（ATO）FY 2026–27（2026-07-01 至 2027-06-30）2% 標準 Medicare Levy 與 Medicare Levy Surcharge（MLS 單身 A$105k/123k/164k、家庭 A$210k/246k/328k + 第2名起每名子女 A$1,500；1.0%/1.25%/1.5%）與私人住院保險損益比較之桌機雙欄、手機觸控與 A4 列印",
+  "taskSummaryZh": "澳洲 ATO FY 2026–27 Medicare Levy (2%)、MLS 級距與私人住院保險比較即時試算、情境預設、CSV 匯出與 A4 列印",
+  "phoneMinimumZh": "觸控目標 ≥ 44px，首屏即見 3 項核心 KPI 指標（Medicare 總稅額、2% 基本稅、MLS 附加稅）與完整明細",
+  "phoneReasonZh": "行動裝置快速查詢 FY 2026–27 ATO 最新 MLS 門檻與私人住院保險是否划算",
+  "desktopReasonZh": "桌面瀏覽器核對 FY 2026–27 ATO Medicare Levy 與 MLS 門檻明細及 A4 列印存檔"
+}

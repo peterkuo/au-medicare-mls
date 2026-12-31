@@ -1,0 +1,243 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "110,000.00",
+      null
+    ],
+    "min": "0",
+    "max": "1000000000",
+    "extra": [
+      [
+        "105000",
+        10500000
+      ],
+      [
+        "105000.00",
+        10500000
+      ],
+      [
+        "123000.01",
+        12300001
+      ],
+      [
+        "210000.00",
+        21000000
+      ],
+      [
+        "-1.00",
+        null
+      ],
+      [
+        "110000.123",
+        null
+      ]
+    ],
+    "basis": "AU-MLS-INCOME: Strict non-negative AUD income parser (0.00..10000000.00, 2 decimal places / cents, ungrouped, unsigned)"
+  },
+  "fields": {
+    "mlsIncomeField": {
+      "field": "mlsIncomeAud",
+      "outputId": "totalMedicareAud",
+      "evaluationDate": "2026-07-15",
+      "valid": [
+        "140000.00",
+        455000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "10000000.01",
+          null
+        ],
+        [
+          "110,000.00",
+          null
+        ],
+        [
+          "110000.123",
+          null
+        ]
+      ],
+      "basis": "Annual income for MLS purposes in AUD (0.00..10000000.00, ungrouped, <=2dp)"
+    },
+    "statusField": {
+      "field": "status",
+      "outputId": "mlsThresholdT1Aud",
+      "evaluationDate": "2026-07-15",
+      "valid": [
+        "family",
+        21000000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "couple",
+          null
+        ],
+        [
+          "head",
+          null
+        ]
+      ],
+      "basis": "Household status enum (single / family)"
+    },
+    "dependentChildrenField": {
+      "field": "dependentChildren",
+      "outputId": "mlsThresholdT1Aud",
+      "evaluationDate": "2026-07-15",
+      "valid": [
+        "2",
+        21150000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "11",
+          null
+        ],
+        [
+          "1.5",
+          null
+        ]
+      ],
+      "basis": "Dependent children integer count (0..10)"
+    },
+    "hasPrivateHospitalCoverField": {
+      "field": "hasPrivateHospitalCover",
+      "outputId": "mlsAud",
+      "evaluationDate": "2026-07-15",
+      "valid": [
+        "yes",
+        0
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "partial",
+          null
+        ],
+        [
+          "true",
+          null
+        ]
+      ],
+      "basis": "Private hospital cover enum (no / yes)"
+    },
+    "privateCoverCostField": {
+      "field": "privateCoverCostAud",
+      "outputId": "coverNetSavingsAud",
+      "evaluationDate": "2026-07-15",
+      "valid": [
+        "1000.00",
+        10000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-50.00",
+          null
+        ],
+        [
+          "50000.01",
+          null
+        ],
+        [
+          "1,200.00",
+          null
+        ],
+        [
+          "1200.123",
+          null
+        ]
+      ],
+      "basis": "Annual private hospital cover cost in AUD (0.00..50000.00, ungrouped, <=2dp)"
+    }
+  },
+  "boundaries": {
+    "singleT1Cliff": {
+      "field": "mlsIncomeAud",
+      "outputId": "mlsTier",
+      "evaluationDate": "2026-07-15",
+      "before": [
+        "104999.99",
+        0
+      ],
+      "at": [
+        "105000.00",
+        0
+      ],
+      "after": [
+        "105000.01",
+        1
+      ],
+      "basis": "FY 2026-27 Single Tier 1 MLS threshold: <= A$105,000.00 is Tier 0 (0%); > A$105,000.00 is Tier 1 (1.00%)"
+    },
+    "singleT2Cliff": {
+      "field": "mlsIncomeAud",
+      "outputId": "mlsTier",
+      "evaluationDate": "2026-07-15",
+      "before": [
+        "122999.99",
+        1
+      ],
+      "at": [
+        "123000.00",
+        1
+      ],
+      "after": [
+        "123000.01",
+        2
+      ],
+      "basis": "FY 2026-27 Single Tier 2 MLS threshold: <= A$123,000.00 is Tier 1 (1.00%); > A$123,000.00 is Tier 2 (1.25%)"
+    },
+    "singleT3Cliff": {
+      "field": "mlsIncomeAud",
+      "outputId": "mlsTier",
+      "evaluationDate": "2026-07-15",
+      "before": [
+        "163999.99",
+        2
+      ],
+      "at": [
+        "164000.00",
+        2
+      ],
+      "after": [
+        "164000.01",
+        3
+      ],
+      "basis": "FY 2026-27 Single Tier 3 MLS threshold: <= A$164,000.00 is Tier 2 (1.25%); > A$164,000.00 is Tier 3 (1.50%)"
+    }
+  }
+}

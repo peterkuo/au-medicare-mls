@@ -1,22 +1,29 @@
 {
-  "name": "AU Medicare Levy & MLS",
-  "short_name": "AU MLS",
-  "lang": "en",
-  "start_url": "./",
+  "name": "AU Medicare Levy & MLS (Australia)",
+  "short_name": "AU Medicare & MLS",
+  "description": "Australia ATO FY 2026–27 Medicare Levy (2%) and Medicare Levy Surcharge (MLS 1%/1.25%/1.5%) calculator with indexed single ($105k/$123k/$164k) and family ($210k/$246k/$328k + $1,500/child) thresholds and private hospital cover comparison.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f7f7f4",
+  "theme_color": "#0f766e",
   "icons": [
+    {
+      "src": "./icons/app-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
     {
       "src": "./icons/app-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "./icons/app-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

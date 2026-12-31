@@ -1,0 +1,1202 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "au-medicare-mls",
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "110,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "1000000000",
+      "extra": [
+        [
+          "105000",
+          10500000
+        ],
+        [
+          "105000.00",
+          10500000
+        ],
+        [
+          "123000.01",
+          12300001
+        ],
+        [
+          "210000.00",
+          21000000
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "110000.123",
+          null
+        ]
+      ],
+      "basis": "AU-MLS-INCOME: Strict non-negative AUD income parser (0.00..10000000.00, 2 decimal places / cents, ungrouped, unsigned)"
+    },
+    "fields": {
+      "mlsIncomeField": {
+        "field": "mlsIncomeAud",
+        "outputId": "totalMedicareAud",
+        "evaluationDate": "2026-07-15",
+        "valid": [
+          "140000.00",
+          455000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "10000000.01",
+            null
+          ],
+          [
+            "110,000.00",
+            null
+          ],
+          [
+            "110000.123",
+            null
+          ]
+        ],
+        "basis": "Annual income for MLS purposes in AUD (0.00..10000000.00, ungrouped, <=2dp)"
+      },
+      "statusField": {
+        "field": "status",
+        "outputId": "mlsThresholdT1Aud",
+        "evaluationDate": "2026-07-15",
+        "valid": [
+          "family",
+          21000000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "couple",
+            null
+          ],
+          [
+            "head",
+            null
+          ]
+        ],
+        "basis": "Household status enum (single / family)"
+      },
+      "dependentChildrenField": {
+        "field": "dependentChildren",
+        "outputId": "mlsThresholdT1Aud",
+        "evaluationDate": "2026-07-15",
+        "valid": [
+          "2",
+          21150000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "11",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ]
+        ],
+        "basis": "Dependent children integer count (0..10)"
+      },
+      "hasPrivateHospitalCoverField": {
+        "field": "hasPrivateHospitalCover",
+        "outputId": "mlsAud",
+        "evaluationDate": "2026-07-15",
+        "valid": [
+          "yes",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "partial",
+            null
+          ],
+          [
+            "true",
+            null
+          ]
+        ],
+        "basis": "Private hospital cover enum (no / yes)"
+      },
+      "privateCoverCostField": {
+        "field": "privateCoverCostAud",
+        "outputId": "coverNetSavingsAud",
+        "evaluationDate": "2026-07-15",
+        "valid": [
+          "1000.00",
+          10000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-50.00",
+            null
+          ],
+          [
+            "50000.01",
+            null
+          ],
+          [
+            "1,200.00",
+            null
+          ],
+          [
+            "1200.123",
+            null
+          ]
+        ],
+        "basis": "Annual private hospital cover cost in AUD (0.00..50000.00, ungrouped, <=2dp)"
+      }
+    },
+    "boundaries": {
+      "singleT1Cliff": {
+        "field": "mlsIncomeAud",
+        "outputId": "mlsTier",
+        "evaluationDate": "2026-07-15",
+        "before": [
+          "104999.99",
+          0
+        ],
+        "at": [
+          "105000.00",
+          0
+        ],
+        "after": [
+          "105000.01",
+          1
+        ],
+        "basis": "FY 2026-27 Single Tier 1 MLS threshold: <= A$105,000.00 is Tier 0 (0%); > A$105,000.00 is Tier 1 (1.00%)"
+      },
+      "singleT2Cliff": {
+        "field": "mlsIncomeAud",
+        "outputId": "mlsTier",
+        "evaluationDate": "2026-07-15",
+        "before": [
+          "122999.99",
+          1
+        ],
+        "at": [
+          "123000.00",
+          1
+        ],
+        "after": [
+          "123000.01",
+          2
+        ],
+        "basis": "FY 2026-27 Single Tier 2 MLS threshold: <= A$123,000.00 is Tier 1 (1.00%); > A$123,000.00 is Tier 2 (1.25%)"
+      },
+      "singleT3Cliff": {
+        "field": "mlsIncomeAud",
+        "outputId": "mlsTier",
+        "evaluationDate": "2026-07-15",
+        "before": [
+          "163999.99",
+          2
+        ],
+        "at": [
+          "164000.00",
+          2
+        ],
+        "after": [
+          "164000.01",
+          3
+        ],
+        "basis": "FY 2026-27 Single Tier 3 MLS threshold: <= A$164,000.00 is Tier 2 (1.25%); > A$164,000.00 is Tier 3 (1.50%)"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "100000.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 200000,
+        "mlsAud": 0,
+        "totalMedicareAud": 200000,
+        "mlsTier": 0,
+        "mlsRateBps": 0,
+        "mlsIfUncoveredAud": 0,
+        "coverNetSavingsAud": -120000,
+        "coverSavesMoney": false,
+        "effectiveRateBps": 200
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: Single A$100,000 no cover (Tier 0, 0% MLS) — 100,000*2%=2,000; <=105,000 -> MLS=0; total=2,000"
+      ]
+    },
+    {
+      "id": "O02",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "110000.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 220000,
+        "mlsAud": 110000,
+        "totalMedicareAud": 330000,
+        "mlsTier": 1,
+        "mlsRateBps": 100,
+        "mlsIfUncoveredAud": 110000,
+        "coverNetSavingsAud": -10000,
+        "coverSavesMoney": false,
+        "effectiveRateBps": 300
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: Single A$110,000 no cover (Tier 1, 1.00% MLS) — 110,000*2%=2,200; Tier 1 1.0%=1,100; total=3,300; cover $1,200 costs $100 more than MLS"
+      ]
+    },
+    {
+      "id": "O03",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "140000.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 280000,
+        "mlsAud": 175000,
+        "totalMedicareAud": 455000,
+        "mlsTier": 2,
+        "mlsRateBps": 125,
+        "mlsIfUncoveredAud": 175000,
+        "coverNetSavingsAud": 55000,
+        "coverSavesMoney": true,
+        "effectiveRateBps": 325
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: Single A$140,000 no cover (Tier 2, 1.25% MLS) — 140,000*2%=2,800; Tier 2 1.25%=1,750; total=4,550; cover $1,200 saves $550"
+      ]
+    },
+    {
+      "id": "O04",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "200000.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 400000,
+        "mlsAud": 300000,
+        "totalMedicareAud": 700000,
+        "mlsTier": 3,
+        "mlsRateBps": 150,
+        "mlsIfUncoveredAud": 300000,
+        "coverNetSavingsAud": 180000,
+        "coverSavesMoney": true,
+        "effectiveRateBps": 350
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: Single A$200,000 no cover (Tier 3, 1.50% MLS) — 200,000*2%=4,000; Tier 3 1.5%=3,000; total=7,000; cover $1,200 saves $1,800"
+      ]
+    },
+    {
+      "id": "O05",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "140000.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "yes",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 280000,
+        "mlsAud": 0,
+        "totalMedicareAud": 280000,
+        "mlsTier": 0,
+        "mlsRateBps": 0,
+        "uncoveredMlsTier": 2,
+        "mlsIfUncoveredAud": 175000,
+        "coverNetSavingsAud": 55000,
+        "coverSavesMoney": true,
+        "effectiveRateBps": 200
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: Single A$140,000 WITH private hospital cover (MLS exempt) — Cover exempts MLS (0), levy remains 2,800; avoids 1,750 MLS"
+      ]
+    },
+    {
+      "id": "O06",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "102000.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 204000,
+        "mlsAud": 0,
+        "totalMedicareAud": 204000,
+        "mlsTier": 0,
+        "mlsRateBps": 0
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "T1-URGENT FY25-26 gap check: Single A$102,000 is Tier 0 in FY26-27 (<=105k) — Was Tier 1 under FY25-26 ($101k); exempt under FY26-27 ($105k)"
+      ]
+    },
+    {
+      "id": "O07",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "105000.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 210000,
+        "mlsAud": 0,
+        "totalMedicareAud": 210000,
+        "mlsTier": 0,
+        "mlsRateBps": 0
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Single exact A$105,000.00 (Tier 0 upper edge) — 105,000.00 <= 105,000.00 -> Tier 0 (0%)"
+      ]
+    },
+    {
+      "id": "O08",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "105000.01",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 210000,
+        "mlsAud": 105000,
+        "totalMedicareAud": 315000,
+        "mlsTier": 1,
+        "mlsRateBps": 100
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Single A$105,000.01 (1 cent above Tier 1 cliff) — 10500001*2/100=210000.02->210000; *100/10000=105000.01->105000"
+      ]
+    },
+    {
+      "id": "O09",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "105001.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 210002,
+        "mlsAud": 105001,
+        "totalMedicareAud": 315003,
+        "mlsTier": 1,
+        "mlsRateBps": 100
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Single A$105,001.00 (Tier 1) — 105,001*2%=2,100.02; 1.0%=1,050.01; total=3,150.03"
+      ]
+    },
+    {
+      "id": "O10",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "120000.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 240000,
+        "mlsAud": 120000,
+        "totalMedicareAud": 360000,
+        "mlsTier": 1,
+        "mlsRateBps": 100,
+        "coverNetSavingsAud": 0,
+        "coverSavesMoney": false
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "T1-URGENT FY25-26 gap check: Single A$120,000 is Tier 1 in FY26-27 (<=123k) — Was Tier 2 under FY25-26 ($118k); Tier 1 (1.0%) under FY26-27 ($123k); MLS $1,200 == cover $1,200"
+      ]
+    },
+    {
+      "id": "O11",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "123000.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 246000,
+        "mlsAud": 123000,
+        "totalMedicareAud": 369000,
+        "mlsTier": 1,
+        "mlsRateBps": 100,
+        "coverNetSavingsAud": 3000,
+        "coverSavesMoney": true
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Single exact A$123,000.00 (Tier 1 upper edge) — 123,000 <= 123,000 -> Tier 1 (1.0%=1,230)"
+      ]
+    },
+    {
+      "id": "O12",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "123000.01",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 246000,
+        "mlsAud": 153750,
+        "totalMedicareAud": 399750,
+        "mlsTier": 2,
+        "mlsRateBps": 125
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Single A$123,000.01 (1 cent above Tier 2 cliff) — 12300001*125/10000=153750.0125->153750"
+      ]
+    },
+    {
+      "id": "O13",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "123001.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 246002,
+        "mlsAud": 153751,
+        "totalMedicareAud": 399753,
+        "mlsTier": 2,
+        "mlsRateBps": 125
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Single A$123,001.00 (Tier 2) — 12300100*125/10000=153751.25->153751"
+      ]
+    },
+    {
+      "id": "O14",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "160000.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 320000,
+        "mlsAud": 200000,
+        "totalMedicareAud": 520000,
+        "mlsTier": 2,
+        "mlsRateBps": 125
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "T1-URGENT FY25-26 gap check: Single A$160,000 is Tier 2 in FY26-27 (<=164k) — Was Tier 3 under FY25-26 ($158k); Tier 2 (1.25%) under FY26-27 ($164k)"
+      ]
+    },
+    {
+      "id": "O15",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "164000.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 328000,
+        "mlsAud": 205000,
+        "totalMedicareAud": 533000,
+        "mlsTier": 2,
+        "mlsRateBps": 125
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Single exact A$164,000.00 (Tier 2 upper edge) — 164,000 <= 164,000 -> Tier 2 (1.25%=2,050)"
+      ]
+    },
+    {
+      "id": "O16",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "164000.01",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 328000,
+        "mlsAud": 246000,
+        "totalMedicareAud": 574000,
+        "mlsTier": 3,
+        "mlsRateBps": 150
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Single A$164,000.01 (1 cent above Tier 3 cliff) — 16400001*150/10000=246000.015->246000"
+      ]
+    },
+    {
+      "id": "O17",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "164001.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 328002,
+        "mlsAud": 246002,
+        "totalMedicareAud": 574004,
+        "mlsTier": 3,
+        "mlsRateBps": 150
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Single A$164,001.00 (Tier 3 HALF_UP rounding) — 16400100*150/10000=246001.5->246002 HALF_UP"
+      ]
+    },
+    {
+      "id": "O18",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "205000.00",
+        "status": "family",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 410000,
+        "mlsAud": 0,
+        "totalMedicareAud": 410000,
+        "mlsTier": 0,
+        "usesFamilyThreshold": true,
+        "mlsThresholdT1Aud": 21000000
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "T1-URGENT FY25-26 gap check: Family A$205,000 is Tier 0 in FY26-27 (<=210k) — Was Tier 1 under FY25-26 ($202k); Tier 0 under FY26-27 ($210k)"
+      ]
+    },
+    {
+      "id": "O19",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "210000.00",
+        "status": "family",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 420000,
+        "mlsAud": 0,
+        "totalMedicareAud": 420000,
+        "mlsTier": 0,
+        "mlsThresholdT1Aud": 21000000,
+        "mlsThresholdT2Aud": 24600000,
+        "mlsThresholdT3Aud": 32800000
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Family 0 children exact A$210,000.00 (Tier 0) — Family base thresholds: 210k / 246k / 328k"
+      ]
+    },
+    {
+      "id": "O20",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "210000.01",
+        "status": "family",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 420000,
+        "mlsAud": 210000,
+        "totalMedicareAud": 630000,
+        "mlsTier": 1,
+        "mlsRateBps": 100
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Family 0 children A$210,000.01 (Tier 1) — 210,000.01 > 210,000.00 -> Tier 1 (1.0%)"
+      ]
+    },
+    {
+      "id": "O21",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "246000.00",
+        "status": "family",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 492000,
+        "mlsAud": 246000,
+        "totalMedicareAud": 738000,
+        "mlsTier": 1,
+        "mlsRateBps": 100
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Family 0 children exact A$246,000.00 (Tier 1 upper edge) — 246,000 <= 246,000 -> Tier 1 (1.0%=2,460)"
+      ]
+    },
+    {
+      "id": "O22",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "246001.00",
+        "status": "family",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 492002,
+        "mlsAud": 307501,
+        "totalMedicareAud": 799503,
+        "mlsTier": 2,
+        "mlsRateBps": 125
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Family 0 children A$246,001.00 (Tier 2) — 24600100*125/10000=307501.25->307501"
+      ]
+    },
+    {
+      "id": "O23",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "328000.00",
+        "status": "family",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 656000,
+        "mlsAud": 410000,
+        "totalMedicareAud": 1066000,
+        "mlsTier": 2,
+        "mlsRateBps": 125
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Family 0 children exact A$328,000.00 (Tier 2 upper edge) — 328,000 <= 328,000 -> Tier 2 (1.25%=4,100)"
+      ]
+    },
+    {
+      "id": "O24",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "328001.00",
+        "status": "family",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 656002,
+        "mlsAud": 492002,
+        "totalMedicareAud": 1148004,
+        "mlsTier": 3,
+        "mlsRateBps": 150
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Boundary: Family 0 children A$328,001.00 (Tier 3 HALF_UP) — 32800100*150/10000=492001.5->492002 HALF_UP"
+      ]
+    },
+    {
+      "id": "O25",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "210000.00",
+        "status": "family",
+        "dependentChildren": "1",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "mlsThresholdT1Aud": 21000000,
+        "mlsAud": 0,
+        "mlsTier": 0
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Family 1 dependent child (no extra $1,500 add until 2nd child) — 1st child does not add $1,500; T1 remains $210,000"
+      ]
+    },
+    {
+      "id": "O26",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "211500.00",
+        "status": "family",
+        "dependentChildren": "2",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 423000,
+        "mlsAud": 0,
+        "mlsTier": 0,
+        "mlsThresholdT1Aud": 21150000,
+        "mlsThresholdT2Aud": 24750000,
+        "mlsThresholdT3Aud": 32950000
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Family 2 dependent children (+$1,500 -> T1=$211,500) at exact boundary — 2 children -> +1*$1,500 -> 211.5k / 247.5k / 329.5k"
+      ]
+    },
+    {
+      "id": "O27",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "211501.00",
+        "status": "family",
+        "dependentChildren": "2",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 423002,
+        "mlsAud": 211501,
+        "totalMedicareAud": 634503,
+        "mlsTier": 1,
+        "mlsRateBps": 100
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Family 2 dependent children at A$211,501.00 (Tier 1) — 211,501 > 211,500 -> Tier 1 (1.0%=2,115.01)"
+      ]
+    },
+    {
+      "id": "O28",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "332500.00",
+        "status": "family",
+        "dependentChildren": "4",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 665000,
+        "mlsAud": 415625,
+        "totalMedicareAud": 1080625,
+        "mlsTier": 2,
+        "mlsThresholdT3Aud": 33250000
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Family 4 dependent children (+$4,500 -> T3=$332,500) at exact T3 — 4 children -> +3*$1,500=$4,500; 332,500*1.25%=4,156.25"
+      ]
+    },
+    {
+      "id": "O29",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "180000.00",
+        "status": "single",
+        "dependentChildren": "1",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "usesFamilyThreshold": true,
+        "mlsThresholdT1Aud": 21000000,
+        "medicareLevyAud": 360000,
+        "mlsAud": 0,
+        "mlsTier": 0
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Single parent with 1 child uses Family thresholds (A$180,000 -> Tier 0) — Single with >=1 dependent child is assessed on family thresholds ($210k)"
+      ]
+    },
+    {
+      "id": "O30",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "213000.00",
+        "status": "single",
+        "dependentChildren": "3",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "usesFamilyThreshold": true,
+        "mlsThresholdT1Aud": 21300000,
+        "medicareLevyAud": 426000,
+        "mlsAud": 0,
+        "mlsTier": 0
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Single parent with 3 children (+$3,000 -> T1=$213,000) at exact T1 — Single + 3 children -> family T1 $210k + 2*$1.5k = $213k"
+      ]
+    },
+    {
+      "id": "O31",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "0.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 0,
+        "mlsAud": 0,
+        "totalMedicareAud": 0,
+        "mlsTier": 0,
+        "effectiveRateBps": 0,
+        "coverNetSavingsAud": -120000,
+        "coverSavesMoney": false
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Zero income A$0.00 (division-by-zero safe) — Zero income yields 0 levy, 0 MLS, 0 bps effective rate"
+      ]
+    },
+    {
+      "id": "O32",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "280000.00",
+        "status": "family",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "yes",
+        "privateCoverCostAud": "2400.00"
+      },
+      "expected": {
+        "medicareLevyAud": 560000,
+        "mlsAud": 0,
+        "totalMedicareAud": 560000,
+        "mlsIfUncoveredAud": 350000,
+        "totalWithCoverAud": 800000,
+        "coverNetSavingsAud": 110000,
+        "coverSavesMoney": true
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "Family A$280,000 WITH private cover ($2,400/yr) — 280k*1.25%=3,500 MLS avoided; 3,500-2,400=1,100 savings"
+      ]
+    },
+    {
+      "id": "O33",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "135791.37",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1200.00"
+      },
+      "expected": {
+        "medicareLevyAud": 271583,
+        "mlsAud": 169739,
+        "totalMedicareAud": 441322,
+        "mlsTier": 2,
+        "mlsRateBps": 125
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "HALF_UP fractional cents test: Single A$135,791.37 no cover — 13579137*2/100=271582.74->271583; *125/10000=169739.2125->169739"
+      ]
+    },
+    {
+      "id": "O34",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "au-medicare-mls-fy2026-27",
+      "input": {
+        "mlsIncomeAud": "500000.00",
+        "status": "single",
+        "dependentChildren": "0",
+        "hasPrivateHospitalCover": "no",
+        "privateCoverCostAud": "1800.00"
+      },
+      "expected": {
+        "medicareLevyAud": 1000000,
+        "mlsAud": 750000,
+        "totalMedicareAud": 1750000,
+        "mlsTier": 3,
+        "mlsRateBps": 150,
+        "totalWithCoverAud": 1180000,
+        "coverNetSavingsAud": 570000,
+        "coverSavesMoney": true,
+        "effectiveRateBps": 350
+      },
+      "sourceRefs": [
+        "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+      ],
+      "derivation": [
+        "High income Single A$500,000 no cover ($1,800/yr cover) — 500k*2%=10,000; 500k*1.5%=7,500; total=17,500; savings=7,500-1,800=5,700"
+      ]
+    }
+  ]
+}

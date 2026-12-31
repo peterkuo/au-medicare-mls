@@ -1,22 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="AU">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="Australia FY 2025–26 Medicare Levy (2%) &amp; Medicare Levy Surcharge (MLS 1%/1.25%/1.5%) calculator with private hospital cover break-even analysis.">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Australia ATO FY 2026–27 Medicare Levy (2%) and Medicare Levy Surcharge (MLS 1%/1.25%/1.5%) calculator with indexed single ($105k/$123k/$164k) and family ($210k/$246k/$328k + $1,500/child) thresholds and private hospital cover comparison.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="AU Medicare Levy &amp; MLS">
-  <meta property="og:description" content="Calculate Australia FY 2025–26 Medicare Levy + MLS tiers and compare private hospital insurance break-even offline.">
-  <title>AU Medicare Levy &amp; MLS</title>
+  <meta property="og:title" content="AU Medicare Levy &amp; MLS (Australia)">
+  <meta property="og:description" content="Calculate Australia ATO FY 2026–27 Medicare Levy (2%) and MLS tiers ($105k/$123k/$164k single; $210k/$246k/$328k family) offline.">
+  <title>AU Medicare Levy &amp; MLS Calculator (FY 2026–27)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://taione.goatcounter.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/app-192.png">
+  <link rel="icon" href="./icons/app-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-shell.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
   <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
@@ -25,192 +29,191 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#main" data-text="skipToMain">Skip to calculator</a>
+  <main id="main">
     <header class="topbar">
       <div class="brand">
         <div class="title-row">
-          <strong id="appTitle">AU Medicare Levy &amp; MLS</strong>
-          <span class="region-badge" data-text="regionBadge">AU Only</span>
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M12 6.5v11M6.5 12h11" fill="none"></path>
+          </svg>
+          <strong data-text="appName">AU Medicare Levy &amp; MLS (FY 2026–27)</strong>
         </div>
-        <span class="ver-wrap" dir="ltr">
-          <small id="version"></small>
-          <small class="beta-tag">· Beta</small>
-          <small class="byline">by TaiOne</small>
-        </span>
+        <span class="sub" data-text="appSub">ATO 2% Levy · MLS $105k/$123k/$164k Single · $210k/$246k/$328k Family</span>
       </div>
       <div class="top-actions">
-        <select id="language" aria-label="Language"></select>
-        <button id="help" type="button" aria-label="Help &amp; ATO Rules" aria-haspopup="dialog">?</button>
+        <label class="sr-only" for="langSelect" data-text="langLabel">Language</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en" selected>EN</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+        <a id="offline" class="btn-ghost" href="./offline.html" download="au-medicare-mls-offline.html" data-text="offlineSave" data-title="offlineTitle">Offline version</a>
+        <button id="aboutBtn" type="button" class="btn-ghost" data-text="about">About</button>
       </div>
     </header>
 
-    <section class="card hero-card" aria-live="polite">
-      <div class="hero-head">
-        <span class="label" data-text="heroLabel">Total Medicare (no hospital cover)</span>
-        <span id="verdictPill" class="status-pill" data-status="cover-saves">Hospital cover saves $300/yr</span>
-      </div>
-      <div class="hero-metric">
-        <output id="totalMedicareValue" dir="ltr">$3,900</output>
-        <span id="subMetric" class="sub-metric num"></span>
-      </div>
-      <div class="hero-foot">
-        <span id="coverFootLabel" class="muted">vs Private hospital cover ($1,200/yr)</span>
-        <strong id="coverFootValue" class="num" dir="ltr"></strong>
-      </div>
+    <div class="law-banner" role="note">
+      <span class="law-pill" data-text="lawBadge">ATO FY 2026–27 (1 Jul 2026 – 30 Jun 2027): 2% Levy · MLS Single $105k/$123k/$164k · Family $210k/$246k/$328k (+$1,500/child after 1st)</span>
+    </div>
+
+    <div id="alertHost" class="alert-host" aria-live="polite"></div>
+
+    <section class="mobile-summary-strip" aria-label="Medicare Levy Summary">
+      <div class="ms-item"><span data-text="msTotal">Total Medicare</span><strong id="msTotalVal">A$3,300.00</strong></div>
+      <div class="ms-item"><span data-text="msLevy">2% Levy</span><strong id="msLevyVal">A$2,200.00</strong></div>
+      <div class="ms-item"><span data-text="msMls">MLS Surcharge</span><strong id="msMlsVal">A$1,100.00</strong></div>
     </section>
 
-    <section class="card controls-card">
-      <div class="top-controls-row">
-        <div class="field">
-          <span class="label" data-text="statusLabel">Household status</span>
-          <div class="mode-row" role="group">
-            <button type="button" class="mode-btn" data-status="single" data-text="statusSingle">Single</button>
-            <button type="button" class="mode-btn" data-status="family" data-text="statusFamily">Family / Couple</button>
+    <div class="calc-grid">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
+        <div class="section-head">
+          <h1 id="inputsHeading" data-text="inputsHeading">Income, Household &amp; Hospital Cover (FY 2026–27)</h1>
+          <button id="resetBtn" type="button" class="btn-sm" data-text="resetBtn">Reset</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick scenarios">
+          <button type="button" class="chip" data-preset="single110k" data-text="presetSingle110k">Single $110k</button>
+          <button type="button" class="chip" data-preset="single140k" data-text="presetSingle140k">Single $140k</button>
+          <button type="button" class="chip" data-preset="family250k" data-text="presetFamily250k">Family $250k (2 kids)</button>
+          <button type="button" class="chip" data-preset="covered140k" data-text="presetCovered140k">Covered $140k</button>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field">
+            <label for="mlsIncomeAud" data-text="lblIncome">Income for MLS (AUD)</label>
+            <input id="mlsIncomeAud" name="mlsIncomeAud" type="text" inputmode="decimal" autocomplete="off" value="110000.00">
+            <small class="hint" data-text="hintIncome">Annual income for MLS purposes (0–10,000,000 AUD, ungrouped): taxable income + reportable fringe benefits + net investment losses + reportable super.</small>
+          </div>
+          <div class="field">
+            <label for="dependentChildren" data-text="lblChildren">Dependent Children</label>
+            <input id="dependentChildren" name="dependentChildren" type="text" inputmode="numeric" autocomplete="off" value="0">
+            <small class="hint" data-text="hintChildren">Integer 0–10. Family MLS thresholds rise by A$1,500 for each dependent child after the 1st.</small>
+          </div>
+          <div class="field field-wide">
+            <label for="status" data-text="lblStatus">Household Status</label>
+            <select id="status" name="status">
+              <option value="single" data-text="statusSingle" selected>Single</option>
+              <option value="family" data-text="statusFamily">Family / Couple</option>
+            </select>
+            <small class="hint" data-text="hintStatus">Single taxpayers with 1 or more dependent children are assessed under ATO family MLS thresholds.</small>
+          </div>
+          <div class="field field-wide">
+            <label for="hasPrivateHospitalCover" data-text="lblCover">Private Hospital Cover</label>
+            <select id="hasPrivateHospitalCover" name="hasPrivateHospitalCover">
+              <option value="no" data-text="coverNo" selected>No hospital cover</option>
+              <option value="yes" data-text="coverYes">Has hospital cover</option>
+            </select>
+            <small class="hint" data-text="hintCover">Appropriate private patient hospital cover for the full year exempts you from MLS (0%).</small>
+          </div>
+          <div class="field field-wide">
+            <label for="privateCoverCostAud" data-text="lblCoverCost">Hospital Cover Cost (AUD/yr)</label>
+            <input id="privateCoverCostAud" name="privateCoverCostAud" type="text" inputmode="decimal" autocomplete="off" value="1200.00">
+            <small class="hint" data-text="hintCoverCost">Annual private hospital insurance premium (0–50,000 AUD, ungrouped) to compare against MLS.</small>
           </div>
         </div>
 
-        <div class="field">
-          <span class="label" data-text="childrenLabel">Dependent children</span>
-          <div class="stepper child-stepper">
-            <button id="childDown" type="button" aria-label="Decrease dependent children">−</button>
-            <output id="childCount" class="child-val num" dir="ltr">0</output>
-            <button id="childUp" type="button" aria-label="Increase dependent children">+</button>
+        <div class="storage-bar">
+          <label class="toggle-label">
+            <input id="saveToggle" type="checkbox">
+            <span data-text="saveToggle">Save in this browser</span>
+          </label>
+          <div class="clear-controls">
+            <button id="clearSavedBtn" type="button" class="btn-sm" hidden data-text="clearSaved">Clear saved data</button>
+            <button id="confirmClearBtn" type="button" class="btn-sm btn-danger" hidden data-text="confirmClear">Confirm clear?</button>
+            <button id="cancelClearBtn" type="button" class="btn-sm" hidden data-text="cancelBtn">Cancel</button>
           </div>
         </div>
-      </div>
+      </section>
 
-      <p id="childHint" class="hint-line" hidden></p>
-
-      <div class="num-grid">
-        <div class="field">
-          <label for="income" class="label" data-text="incomeLabel">Annual income for MLS (AUD)</label>
-          <div class="stepper">
-            <button id="incomeDown" type="button" aria-label="-5,000">−5k</button>
-            <input id="income" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="120000">
-            <button id="incomeUp" type="button" aria-label="+5,000">+5k</button>
-          </div>
-          <input id="incomeRange" type="range" min="20000" max="360000" step="1000" value="120000" aria-label="Annual income slider">
-        </div>
-
-        <div class="field">
-          <label for="coverCost" class="label" data-text="coverLabel">Private hospital cover ($/yr)</label>
-          <div class="stepper">
-            <button id="coverDown" type="button" aria-label="-100">−100</button>
-            <input id="coverCost" type="number" inputmode="numeric" min="0" max="20000" step="50" value="1200">
-            <button id="coverUp" type="button" aria-label="+100">+100</button>
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="section-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">FY 2026–27 Medicare Levy &amp; MLS Estimate</h2>
+          <div class="action-row">
+            <button id="copyBtn" type="button" class="btn-sm" data-text="copyBtn">Copy</button>
+            <button id="csvBtn" type="button" class="btn-sm" data-text="csvBtn">Export CSV</button>
+            <button id="shareBtn" type="button" class="btn-sm" data-text="shareBtn">Share</button>
+            <button id="printBtn" type="button" class="btn-sm" data-text="printBtn">Print A4</button>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="card chart-card">
-      <div class="chart-head">
-        <h2 class="chart-title" data-text="chartTitle">MLS Cliff vs Hospital Cover Break-Even</h2>
-        <div class="legend" dir="ltr">
-          <span class="leg-item"><i class="swatch swatch-mls"></i><span data-text="chartLegendMls">MLS</span></span>
-          <span class="leg-item"><i class="swatch swatch-cover"></i><span data-text="chartLegendCover">Cover</span></span>
-          <span class="leg-item"><i class="swatch swatch-save"></i><span data-text="chartLegendSaves">Cover saves</span></span>
-        </div>
-      </div>
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
 
-      <div class="svg-wrap">
-        <svg id="cliffSvg" viewBox="0 0 640 236" role="img" aria-label="Medicare Levy Surcharge cliff and private hospital cover break-even chart"></svg>
-      </div>
+        <div class="kpi-grid">
+          <div class="kpi kpi-primary">
+            <span class="kpi-label" data-text="kpiTotal">Total Medicare Payable</span>
+            <strong id="kpiTotalVal" class="kpi-value">A$3,300.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiLevy">2% Standard Levy</span>
+            <strong id="kpiLevyVal" class="kpi-value">A$2,200.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiMls">MLS Surcharge Payable</span>
+            <strong id="kpiMlsVal" class="kpi-value">A$1,100.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiCoverImpact">Cover vs MLS Savings</span>
+            <strong id="kpiCoverImpactVal" class="kpi-value">-A$100.00</strong>
+          </div>
+        </div>
 
-      <div class="breakdown-grid">
-        <div class="bd-cell">
-          <span data-text="bdLevy">2% Medicare Levy</span>
-          <strong id="bdLevy" class="num" dir="ltr">$2,400</strong>
-          <small id="bdLevySub" class="muted"></small>
+        <div class="breakdown-block">
+          <h3 data-text="breakdownHeading">Itemized ATO FY 2026–27 Breakdown</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowThresholdMode">MLS Threshold Table Applied</dt><dd id="rowThresholdModeVal">—</dd></div>
+            <div><dt data-text="rowThresholds">FY 2026–27 Thresholds (T1 / T2 / T3)</dt><dd id="rowThresholdsVal">—</dd></div>
+            <div><dt data-text="rowLevy">Standard Medicare Levy (2.00%)</dt><dd id="rowLevyVal">—</dd></div>
+            <div><dt data-text="rowMlsTier">Applicable MLS Tier &amp; Rate</dt><dd id="rowMlsTierVal">—</dd></div>
+            <div><dt data-text="rowMls">Medicare Levy Surcharge (MLS)</dt><dd id="rowMlsVal">—</dd></div>
+            <div><dt data-text="rowTotalMedicare">Total Medicare Levy + MLS</dt><dd id="rowTotalMedicareVal">—</dd></div>
+            <div><dt data-text="rowEffectiveRate">Effective Total Medicare Rate</dt><dd id="rowEffectiveRateVal">—</dd></div>
+            <div><dt data-text="rowMlsIfUncovered">MLS Without Hospital Cover</dt><dd id="rowMlsIfUncoveredVal">—</dd></div>
+            <div><dt data-text="rowTotalWithCover">2% Levy + Hospital Cover Cost</dt><dd id="rowTotalWithCoverVal">—</dd></div>
+            <div><dt data-text="rowCoverSavings">Net Savings With Hospital Cover</dt><dd id="rowCoverSavingsVal">—</dd></div>
+          </dl>
         </div>
-        <div class="bd-cell">
-          <span data-text="bdMls">MLS Surcharge</span>
-          <strong id="bdMls" class="num" dir="ltr">$1,500</strong>
-          <small id="bdMlsSub" class="muted"></small>
-        </div>
-        <div class="bd-cell">
-          <span data-text="bdNetCover">Cover net impact</span>
-          <strong id="bdNetCover" class="num accent-text" dir="ltr">+$300</strong>
-          <small id="bdNetCoverSub" class="muted"></small>
-        </div>
-        <div class="bd-cell">
-          <span data-text="bdBreakEven">Cover break-even</span>
-          <strong id="bdBreakEven" class="num" dir="ltr">$101,001</strong>
-          <small id="bdBreakEvenSub" class="muted"></small>
-        </div>
-      </div>
 
-      <div class="action-row">
-        <button id="copySummary" type="button" class="btn-secondary">
-          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span data-text="copySummary">Copy summary</span>
-        </button>
-        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
-      </div>
-      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+        <p id="toastStatus" class="toast-status" role="status" aria-live="polite"></p>
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <div class="section-head">
+            <label for="manualCopyArea" data-text="manualCopyLabel">Clipboard blocked — select and copy the text below:</label>
+            <button id="closeManualCopyBtn" type="button" class="btn-sm" data-text="close">Close</button>
+          </div>
+          <textarea id="manualCopyArea" readonly rows="4"></textarea>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel sources-panel" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading" data-text="sourcesHeading">Legal Basis (FY 2026–27) &amp; Scope Limits</h2>
+      <p class="caveat" data-text="caveatText"></p>
+      <ul class="source-list">
+        <li><a href="https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy" target="_blank" rel="noopener noreferrer">Australian Taxation Office (ATO) — Medicare Levy (Standard 2% Rate)</a></li>
+        <li><a href="https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates" target="_blank" rel="noopener noreferrer">Australian Taxation Office (ATO) — Medicare Levy Surcharge (MLS) Income Thresholds &amp; Rates (FY 2026–27)</a></li>
+      </ul>
     </section>
   </main>
 
-  <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help &amp; ATO Rules</h2>
-      <button id="close" aria-label="Close">×</button>
-    </form>
-
-    <button id="share" type="button" class="share-top-btn">
-      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg>
-      <span data-text="share">Share</span>
-    </button>
-
-    <section class="help-section">
-      <h3 data-text="saptoHeading">Medicare Levy Reduction Option</h3>
-      <div class="rule-list" role="group">
-        <button type="button" class="rule-btn" data-sapto="false" data-text="saptoStandard">Standard Resident</button>
-        <button type="button" class="rule-btn" data-sapto="true" data-text="saptoEligible">SAPTO Eligible (Seniors / Pensioners)</button>
-      </div>
-      <p data-text="saptoNote"></p>
-    </section>
-
-    <section class="help-section">
-      <h3 data-text="regionHeading">Applicable Region &amp; ATO FY 2025–26 Constants</h3>
-      <p data-text="regionNotice"></p>
-    </section>
-
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-text="about">About</h2>
+      <button id="closeAboutBtn" type="button" class="btn-sm" data-text="close">Close</button>
+    </div>
+    <p data-text="aboutBody"></p>
+    <p class="meta-line">Rule Set: <code>au-medicare-mls-fy2026-27</code> · <span id="activeVersion">v003</span> · <a href="./LICENSE" dir="ltr">MIT License</a> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="au-medicare-mls.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
+    <div class="update-row">
+      <span data-text="browserUpdates">Automatic online updates</span>
+      <button id="update" type="button" class="btn-sm" hidden data-text="checkUpdate">Check for updates</button>
+      <span id="updateStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="versions" hidden>
+      <p id="versionNotice"></p>
+      <div id="pastVersions"></div>
+      <button id="allVersions" type="button" class="btn-sm" hidden></button>
+    </div>
     <!-- /web:install -->
-
-    <footer>
-      <p data-text="author"></p>
-      <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=au-medicare-mls&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-      </div>
-    </footer>
   </dialog>
-
-  <div id="toast" popover="manual" role="status" aria-live="polite">
-    <span id="toastText"></span>
-    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
-  </div>
 </body>
 </html>
